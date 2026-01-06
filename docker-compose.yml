@@ -1,0 +1,12 @@
+# docker-compose.yml
+version: "3.8"
+services:
+  claude-swarm:
+    build: .
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OLLAMA_ENDPOINT=${OLLAMA_ENDPOINT:-http://host.docker.internal:11434/api/generate}
+      - ANTIGRAVITY_TOKEN=${ANTIGRAVITY_TOKEN:-}
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "claude.server:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

@@ -1,0 +1,53 @@
+{
+  "name": "Antigravity -> Ollama (local)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "url": "http://host.docker.internal:8000/run_swarm",
+        "options": {},
+        "bodyParametersUi": {
+          "parameter": [
+            {
+              "name": "num_agents",
+              "value": 3
+            },
+            {
+              "name": "model",
+              "value": "llama2"
+            },
+            {
+              "name": "prompt",
+              "value": "You are an expert assistant. Summarize the following request concisely."
+            },
+            {
+              "name": "temperature",
+              "value": 0.7
+            },
+            {
+              "name": "backend",
+              "value": "ollama"
+            }
+          ]
+        },
+        "responseFormat": "json",
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "X-ANTIGRAVITY-TOKEN",
+              "value": "{{$env.ANTIGRAVITY_TOKEN}}"
+            }
+          ]
+        }
+      },
+      "name": "Run Antigravity Swarm",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    }
+  ],
+  "connections": {}
+}
