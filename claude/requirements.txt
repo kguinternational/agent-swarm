@@ -1,5 +1,5 @@
-# claude/requirements.txt
 httpx>=0.24
 python-dotenv>=1.0
 fastapi>=0.95
 uvicorn[standard]>=0.22
+PyJWT>=2.8
